@@ -19,6 +19,10 @@ public final class TestAssertions {
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public static <T> void assertThat(final String reason, final T actual, final Condition<?> condition) {
         if (!((Condition) condition).matches(actual)) {
+            if (condition instanceof FuzzyCellMatcher<?> fuzzyCellMatcher) {
+                throw new AssertionError(reason + "\nExpected: " + condition + "\n     but:"
+                        + fuzzyCellMatcher.mismatchDescription(actual));
+            }
             throw new AssertionError(reason + "\nExpected: " + condition + "\n     but: " + actual);
         }
     }

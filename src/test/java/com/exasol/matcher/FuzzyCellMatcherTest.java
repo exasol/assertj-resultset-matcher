@@ -68,7 +68,7 @@ class FuzzyCellMatcherTest {
         final AssertionError assertionError = assertThrows(AssertionError.class,
                 () -> TestAssertions.assertThat(timestamp1, matcher));
         assertThat(assertionError.getMessage()).isEqualTo(
-                "\nExpected: a value equal to <2021-09-22T14:21:58Z>\n     but: 2021-09-22 16:16:58.0");
+                "\nExpected: a value equal to <2021-09-22T14:21:58Z>\n     but: was <2021-09-22T14:16:58Z>");
     }
 
     // [utest->dsn~render-temporal-mismatch-values-in-utc~2]
@@ -80,7 +80,7 @@ class FuzzyCellMatcherTest {
         final AssertionError assertionError = assertThrows(AssertionError.class,
                 () -> TestAssertions.assertThat(timestamp1, matcher));
         assertThat(assertionError.getMessage())
-                .isEqualTo("\nExpected: a value equal to <2021-09-24>\n     but: 2021-09-22");
+                .isEqualTo("\nExpected: a value equal to <2021-09-24>\n     but: was <2021-09-22>");
     }
 
     // [utest->dsn~match-values-without-java-type-checks~1]
