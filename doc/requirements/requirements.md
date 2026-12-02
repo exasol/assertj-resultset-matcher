@@ -9,15 +9,6 @@ AssertJ Resultset Matcher supports integration tests that compare JDBC result se
 * Make JDBC result-set assertions declarative and diagnostic.
 * Support exact and configurable cell matching.
 
-## Evidence Base
-
-This draft was reverse-engineered from:
-
-* `README.md` and `doc/user_guide/user_guide.md`
-* `doc/developer_guide/developer_guide.md`
-* Integration and unit tests in `src/test/java/`
-* Public matchers in `src/main/java/com/exasol/matcher/`
-
 ## Terms and Abbreviations
 
 ###### JDBC Result Set

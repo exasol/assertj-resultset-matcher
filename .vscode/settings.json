@@ -16,6 +16,6 @@
     },
     "sonarlint.connectedMode.project": {
         "connectionId": "exasol",
-        "projectKey": "com.exasol:hamcrest-resultset-matcher"
+        "projectKey": "com.exasol:assertj-resultset-matcher"
     }
 }
