@@ -22,8 +22,8 @@ This project provides AssertJ assertions that compare JDBC result sets (`java.sq
 # In a Nutshell
 
 ```java
-import static com.exasol.matcher.ResultSetAssertions.assertThat;
-import static com.exasol.matcher.ResultSetStructureMatcher.table;
+import static com.exasol.assertj.resultset.ResultSetAssertions.assertThat;
+import static com.exasol.assertj.resultset.ResultSetStructureMatcher.table;
 
 class MyTest {
     @Test

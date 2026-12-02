@@ -1,4 +1,4 @@
-package com.exasol.matcher;
+package com.exasol.assertj.resultset;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test;
 
 class FuzzyCellMatcherTest {
 
-    // [utest->dsn~java-11-compatible-build~1]
     // [utest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testMatchDate() {

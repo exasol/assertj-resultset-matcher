@@ -1,8 +1,8 @@
-package com.exasol.matcher;
+package com.exasol.assertj.resultset;
 
-import static com.exasol.matcher.ResultSetMatcher.matchesResultSet;
-import static com.exasol.matcher.TestAssertions.assertThat;
-import static com.exasol.matcher.TestConditions.equalTo;
+import static com.exasol.assertj.resultset.ResultSetMatcher.matchesResultSet;
+import static com.exasol.assertj.resultset.TestAssertions.assertThat;
+import static com.exasol.assertj.resultset.TestConditions.equalTo;
 import static org.junit.jupiter.api.Assertions.assertAll;
 
 import java.sql.Connection;
@@ -20,7 +20,7 @@ class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
 
     @BeforeEach
     void beforeEach() throws SQLException {
-        this.connection = DriverManager.getConnection("jdbc:derby:memory:test;create=true");
+        this.connection = connectToDerby();
         this.statement = this.connection.createStatement();
     }
 

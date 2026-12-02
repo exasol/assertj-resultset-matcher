@@ -7,7 +7,7 @@ The library is built as a Maven JAR and used on the test classpath of Java datab
 ## Runtime Nodes
 
 * A Java test process loads the matcher JAR.
-* A JDBC driver connects the test process to a database and exposes result sets.
+* A JDBC driver connects the test process to a database and provides result sets.
 
 ## Deployment Diagram
 
@@ -26,4 +26,4 @@ database "Database"
 
 ## Deployment Strategy
 
-Consumers declare the Maven artifact as a test-scoped dependency. Maven builds Java 11-compatible artifacts with a Java 21 primary build.
+Consumers declare the Maven artifact as a test-scoped dependency. Maven builds Java 17-compatible artifacts on Java 21.

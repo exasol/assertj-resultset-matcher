@@ -1,4 +1,4 @@
-package com.exasol.matcher.databasespecific;
+package com.exasol.assertj.resultset.databasespecific;
 
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -8,7 +8,7 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import com.exasol.containers.ExasolContainer;
-import com.exasol.matcher.AbstractCellValueMatcherTest;
+import com.exasol.assertj.resultset.AbstractCellValueMatcherTest;
 
 @Tag("integration")
 @Testcontainers

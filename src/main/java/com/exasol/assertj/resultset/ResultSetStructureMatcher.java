@@ -1,4 +1,4 @@
-package com.exasol.matcher;
+package com.exasol.assertj.resultset;
 
 import java.math.BigDecimal;
 import java.sql.*;
@@ -479,16 +479,5 @@ public class ResultSetStructureMatcher extends Condition<ResultSet> {
             return new ResultSetStructureMatcher(this);
         }
 
-        /**
-         * Create a new matcher that matches cell types fuzzily.
-         * 
-         * @deprecated use {@link #matches(TypeMatchMode)} with {@link TypeMatchMode#NO_JAVA_TYPE_CHECK} instead.
-         * @return matcher
-         */
-        @Deprecated(since = "1.3.0")
-        public ResultSetStructureMatcher matchesFuzzily() {
-            this.typeMatchMode = TypeMatchMode.NO_JAVA_TYPE_CHECK;
-            return new ResultSetStructureMatcher(this);
-        }
     }
 }

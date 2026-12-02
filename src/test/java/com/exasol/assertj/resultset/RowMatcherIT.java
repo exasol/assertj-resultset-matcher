@@ -1,4 +1,4 @@
-package com.exasol.matcher;
+package com.exasol.assertj.resultset;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -9,8 +9,8 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import static com.exasol.matcher.TestAssertions.assertThat;
-import static com.exasol.matcher.TestConditions.*;
+import static com.exasol.assertj.resultset.TestAssertions.assertThat;
+import static com.exasol.assertj.resultset.TestConditions.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class RowMatcherIT extends AbstractResultSetMatcherTest {
     @BeforeEach
     void beforeEach() throws SQLException {
-        final Connection connection = DriverManager.getConnection("jdbc:derby:memory:test;create=true");
+        final Connection connection = connectToDerby();
         this.statement = connection.createStatement();
     }
 

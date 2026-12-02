@@ -11,7 +11,6 @@
 
 | Dependency                                                 | License                          |
 | ---------------------------------------------------------- | -------------------------------- |
-| [JUnit Jupiter Engine][2]                                  | [Eclipse Public License v2.0][3] |
 | [JUnit Jupiter Params][2]                                  | [Eclipse Public License v2.0][3] |
 | [Apache Derby Database Engine and Embedded JDBC Driver][4] | [Apache 2][5]                    |
 | [Test containers for Exasol on Docker][6]                  | [MIT License][7]                 |

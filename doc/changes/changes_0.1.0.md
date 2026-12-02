@@ -17,8 +17,7 @@ Migrated the ResultSet matcher from Hamcrest to AssertJ. Use the new `assertj-re
 * Added `com.exasol:exasol-testcontainers:8.0.2`
 * Added `commons-codec:commons-codec:1.23.0`
 * Added `org.apache.derby:derby:10.17.1.0`
-* Added `org.junit.jupiter:junit-jupiter-engine:5.14.4`
-* Added `org.junit.jupiter:junit-jupiter-params:5.14.4`
+* Added `org.junit.jupiter:junit-jupiter-params:6.1.3`
 * Added `org.slf4j:slf4j-jdk14:2.0.20`
 * Added `org.testcontainers:testcontainers-junit-jupiter:2.0.5`
 

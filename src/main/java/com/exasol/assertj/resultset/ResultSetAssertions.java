@@ -1,4 +1,4 @@
-package com.exasol.matcher;
+package com.exasol.assertj.resultset;
 
 import java.sql.ResultSet;
 

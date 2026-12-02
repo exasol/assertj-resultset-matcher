@@ -1,5 +1,5 @@
 error-tags:
-  HRM:
+  AJRM:
     packages:
-      - com.exasol.matcher
+      - com.exasol.assertj.resultset
     highest-index: 1

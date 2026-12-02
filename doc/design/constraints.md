@@ -2,19 +2,19 @@
 
 ## Technical Constraints
 
-### Java 11 Library Compatibility
-`constr~java-11-library-compatibility~1`
+### Java 17 Library Requirement
+`constr~java-17-library-requirement~1`
 
-The published library uses Java 11 bytecode and Java 11 APIs.
+The published library uses Java 17 bytecode and Java 17 APIs.
 
 Needs: dsn
 
-### Java 11-Compatible Build
-`dsn~java-11-compatible-build~1`
+### Java 17 Build
+`dsn~java-17-build~4`
 
-The Maven compiler and Javadoc plugins use release 11 while the primary build runs on Java 21.
+The Maven compiler and Javadoc plugins use release 17 while the primary build runs on Java 21.
 
 Covers:
-- `constr~java-11-library-compatibility~1`
+- `constr~java-17-library-requirement~1`
 
-Needs: utest
+Needs: bld

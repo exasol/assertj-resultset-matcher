@@ -1,8 +1,8 @@
-package com.exasol.matcher;
+package com.exasol.assertj.resultset;
 
-import static com.exasol.matcher.ResultSetStructureMatcher.table;
-import static com.exasol.matcher.TestAssertions.assertThat;
-import static com.exasol.matcher.TestConditions.endsWith;
+import static com.exasol.assertj.resultset.ResultSetStructureMatcher.table;
+import static com.exasol.assertj.resultset.TestAssertions.assertThat;
+import static com.exasol.assertj.resultset.TestConditions.endsWith;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
@@ -18,7 +18,7 @@ import org.junit.jupiter.params.provider.ValueSource;
  * The reason for this class being an abstract test is, that some behavior can only be reproduced using certain
  * databases, since different databases use different JDBC return types. For that reason it is important to test the
  * implementation for different databases. The {@code CellValueMatcherIT} is an integration test using the derby JDBC
- * connector. The {@link com.exasol.matcher.databasespecific} package contains the database specific integration tests.
+ * connector. The {@link com.exasol.assertj.resultset.databasespecific} package contains the database specific integration tests.
  * </p>
  */
 @SuppressWarnings("java:S5786") // this class needs to be public since it is a abstract class inherited from different

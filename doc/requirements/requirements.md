@@ -11,13 +11,7 @@ AssertJ Resultset Matcher supports integration tests that compare JDBC result se
 
 ## Terms and Abbreviations
 
-###### JDBC Result Set
-
-A `java.sql.ResultSet` returned by a JDBC query.
-
-###### Expected Table
-
-A table definition built with `ResultSetStructureMatcher.table()`.
+See the shared [Glossary](../glossary/glossary.md).
 
 ## User Roles
 

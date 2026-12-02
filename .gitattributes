@@ -13,6 +13,7 @@ doc/changes/changelog.md                    linguist-generated=true
 *.sh text eol=lf
 *.bat text eol=crlf
 SECURITY.md linguist-generated=true
+LICENSE linguist-generated=true
 /mvnw linguist-generated=true
 /mvnw.cmd linguist-generated=true
 /.mvn/wrapper/maven-wrapper.properties linguist-generated=true

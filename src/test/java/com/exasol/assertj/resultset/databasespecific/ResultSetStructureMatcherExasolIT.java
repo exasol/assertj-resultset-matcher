@@ -1,6 +1,6 @@
-package com.exasol.matcher.databasespecific;
+package com.exasol.assertj.resultset.databasespecific;
 
-import static com.exasol.matcher.ResultSetStructureMatcher.table;
+import static com.exasol.assertj.resultset.ResultSetStructureMatcher.table;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
@@ -12,7 +12,7 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import com.exasol.containers.ExasolContainer;
-import com.exasol.matcher.AbstractResultSetMatcherTest;
+import com.exasol.assertj.resultset.AbstractResultSetMatcherTest;
 
 @Testcontainers
 class ResultSetStructureMatcherExasolIT extends AbstractResultSetMatcherTest {

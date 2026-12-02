@@ -1,10 +1,10 @@
 # AssertJ Resultset Matcher User Guide
 
-The `ResultSet` matcher provides AssertJ assertions for JDBC result sets. AssertJ lets test authors express assertions fluently and provides diagnostic messages when assertions fail.
+The `ResultSet` assertion provides AssertJ assertions for JDBC result sets. AssertJ lets test authors express assertions fluently and provides diagnostic messages when assertions fail.
 
 This particular matcher helps testers to validate the contents of [JDBC result sets](https://docs.oracle.com/en/java/javase/11/docs/api/java.sql/java/sql/ResultSet.html). Checking result sets is a typical part of integration testing Java database applications.
 
-This matcher collection here makes that task more convenient.
+This assertion library makes that task more convenient.
 
 ## Getting the ResultSet Matcher Into Your Project
 
@@ -30,43 +30,53 @@ Just add the following dependency to add the AssertJ Resultset Matcher to your p
 
 As always, check for the latest version of the dependencies.
 
+### AssertJ Resultset Matcher as a Gradle Dependency
+
+Add the same test-scoped dependency to the Gradle build:
+
+```kotlin
+dependencies {
+    testImplementation("com.exasol:assertj-resultset-matcher:<latest-version>")
+}
+```
+
 ## Matchers and Unit Test Frameworks
 
 Although checking a result set is by definition already an integration test (because you are testing the integration of your software with a database), you will most likely write the tests using a unit testing framework.
 
-We recommend using [test containers together with JUnit 5](https://www.testcontainers.org/test_framework_integration/junit_5/). If you want to do that, please also add the following dependency.
+We recommend using Testcontainers together with JUnit 6. If you want to do that, please also add the following dependency.
 
 ```xml
 
 <dependency>
     <groupId>org.testcontainers</groupId>
-    <artifactId>junit-jupiter</artifactId>
-    <version>1.12.5</version>
+    <artifactId>testcontainers-junit-jupiter</artifactId>
+    <version>2.0.5</version>
     <scope>test</scope>
 </dependency>
 ```
 
 Of course other unit test frameworks will also work just fine.
 
-In our examples below we assume you are using JUnit 5 though.
+In our examples below we assume you are using JUnit 6 though.
 
-## The Two Flavors of the ResulSetMatcher
+## Result-Set Assertion Operations
 
-Depending on your personal preferences or the use case for the test, you can pick between two different kinds of result set matchers.
+The result-set assertion supports two operations:
 
-1. Matcher that compares two JDBC `ResultSet`s
-2. Matcher that compares a JDBC `ResultSet` against a definition written in Java
+1. Compare two JDBC `ResultSet`s.
+2. Compare a JDBC `ResultSet` against an expected table defined in Java.
 
-## The `ResultSetMatcher`
+## Comparing Two Result Sets
 
-This matcher allows you to compare two `ResultSet`s. This can be helpful when you need, for example, to compare each value of two tables.
+The result-set assertion compares two `ResultSet`s. This can be helpful when you need, for example, to compare each value of two tables.
 
 A minimal test would then look as in the example below.
 
 ```java
 import java.sql.ResultSet;
 
-import static com.exasol.matcher.ResultSetAssertions.assertThat;
+import static com.exasol.assertj.resultset.ResultSetAssertions.assertThat;
 
 // ...
 
@@ -82,11 +92,11 @@ class CustomerTablePopulationTest {
 }
 ```
 
-Please keep in mind that you need to have two opened `ResultSet`s for this matcher. Some JDBC drivers close the previously opened `ResultSet` as soon as you execute the next query on a `Statement`. So you might be need to have two statements as shown in the example above.
+Please keep in mind that you need to have two open `ResultSet`s for this assertion. Some JDBC drivers close the previously opened `ResultSet` as soon as you execute the next query on a `Statement`. You might need two statements as shown in the example above.
 
-## The `ResultSetStructureMatcher`
+## Defining an Expected Table
 
-This matcher provides a builder that lets you create a Java object representation of the expected result set.
+`ResultSetStructureMatcher` provides a builder that lets you create a Java object representation of the expected result set.
 
 Imagine you want to test code that fills the following table:
 
@@ -97,8 +107,8 @@ CREATE TABLE Customers (ID INTEGER, FIRSTNAME VARCHAR(40), LASTNAME VARCHAR(40))
 A minimal test would then look as in the example below. We removed all parts that are non-essential for understanding the code (e.g. imports that are not matcher-related).
 
 ```java
-import static com.exasol.matcher.ResultSetStructureMatcher.table;
-import static com.exasol.matcher.ResultSetAssertions.assertThat;
+import static com.exasol.assertj.resultset.ResultSetStructureMatcher.table;
+import static com.exasol.assertj.resultset.ResultSetAssertions.assertThat;
 
 // ...
 

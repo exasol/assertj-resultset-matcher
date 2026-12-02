@@ -2,11 +2,11 @@
 
 ## Code Quality
 
-The Maven compiler enables lint warnings as errors and compiles production code for Java 11.
+The Maven compiler enables lint warnings as errors and compiles production code for Java 17.
 
 ## Test Quality
 
-JUnit 5 integration tests run against Apache Derby and Exasol test containers. Unit tests cover cell-matcher behavior.
+JUnit integration tests run against Apache Derby and Exasol test containers. Unit tests cover cell-matcher behavior.
 
 ## Static Analysis and Security Gates
 
@@ -14,4 +14,4 @@ GitHub Actions runs Maven verification, Project Keeper checks, dependency checks
 
 ## Testability and Coverage
 
-Matcher behavior is observable through AssertJ assertion failures and their diagnostic messages. The CI build runs unit tests with Java 11 and the full verification build with Java 21.
+Assertion behavior is observable through AssertJ assertion failures and their diagnostic messages. The CI build runs the full verification build with Java 21 while production artifacts target Java 17.

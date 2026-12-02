@@ -1,8 +1,8 @@
-package com.exasol.matcher;
+package com.exasol.assertj.resultset;
 
-import static com.exasol.matcher.ResultSetStructureMatcher.table;
-import static com.exasol.matcher.TestAssertions.assertThat;
-import static com.exasol.matcher.TestConditions.*;
+import static com.exasol.assertj.resultset.ResultSetStructureMatcher.table;
+import static com.exasol.assertj.resultset.TestAssertions.assertThat;
+import static com.exasol.assertj.resultset.TestConditions.*;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -12,7 +12,7 @@ import java.sql.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import com.exasol.matcher.ResultSetStructureMatcher.Builder;
+import com.exasol.assertj.resultset.ResultSetStructureMatcher.Builder;
 
 // Derby does not support SELECT FROM VALUES, so we have to create actual tables and insert values into them in the
 // test preparation. Don't try to rewrite this with SELECT FROM VALUES.
@@ -20,7 +20,7 @@ import com.exasol.matcher.ResultSetStructureMatcher.Builder;
 class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
     @BeforeEach
     void beforeEach() throws SQLException {
-        final Connection connection = DriverManager.getConnection("jdbc:derby:memory:test;create=true");
+        final Connection connection = connectToDerby();
         this.statement = connection.createStatement();
     }
 

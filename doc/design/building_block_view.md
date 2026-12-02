@@ -19,11 +19,11 @@ Comparison --> ResultSet
 
 ## Components
 
-### Result-Set Matcher
+### Result-Set Assertion
 
 `ResultSetAssert` compares metadata, rows, and supported JDBC cell types of two result sets through AssertJ assertions.
 
-### Structure Matcher and Builder
+### Expected-Table Definition and Builder
 
 `ResultSetStructureMatcher.Builder` records expected column descriptions, rows, ordering, calendar, tolerance, and type mode. `ResultSetAssert` evaluates that definition against one result set.
 

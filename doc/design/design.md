@@ -16,4 +16,4 @@ User-facing behavior is defined in [User and System Requirements](../requirement
 * [Architecture Decisions](architecture_decisions.md)
 * [Quality Requirements](quality_requirements.md)
 * [Risks and Technical Debt](risks_and_technical_debt.md)
-* [Glossary](glossary.md)
+* [Glossary](../glossary/glossary.md)

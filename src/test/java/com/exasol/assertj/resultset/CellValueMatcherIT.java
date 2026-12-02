@@ -1,10 +1,11 @@
-package com.exasol.matcher;
+package com.exasol.assertj.resultset;
 
-import static com.exasol.matcher.TestAssertions.assertThat;
-import static com.exasol.matcher.TestConditions.endsWith;
-import static com.exasol.matcher.TestConditions.equalTo;
+import static com.exasol.assertj.resultset.TestAssertions.assertThat;
+import static com.exasol.assertj.resultset.TestConditions.endsWith;
+import static com.exasol.assertj.resultset.TestConditions.equalTo;
 
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.SQLException;
 
 import org.junit.jupiter.api.*;
 
@@ -14,7 +15,7 @@ import org.junit.jupiter.api.*;
 class CellValueMatcherIT extends AbstractCellValueMatcherTest {
     @BeforeEach
     void beforeEach() throws SQLException {
-        final Connection connection = DriverManager.getConnection("jdbc:derby:memory:test;create=true");
+        final Connection connection = connectToDerby();
         this.statement = connection.createStatement();
     }
 
