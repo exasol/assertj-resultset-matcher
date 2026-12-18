@@ -24,7 +24,7 @@ Migrated the ResultSet matcher from Hamcrest to AssertJ. Use the new `assertj-re
 ### Plugin Dependency Updates
 
 * Added `com.exasol:error-code-crawler-maven-plugin:2.1.3`
-* Added `com.exasol:project-keeper-maven-plugin:5.8.2`
+* Added `com.exasol:project-keeper-maven-plugin:5.9.0`
 * Added `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1`
 * Added `org.apache.maven.plugins:maven-artifact-plugin:3.7.0`
 * Added `org.apache.maven.plugins:maven-clean-plugin:3.5.0`
