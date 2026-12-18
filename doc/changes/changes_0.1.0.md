@@ -23,14 +23,15 @@ Migrated the ResultSet matcher from Hamcrest to AssertJ. Use the new `assertj-re
 
 ### Plugin Dependency Updates
 
+* Added `com.diffplug.spotless:spotless-maven-plugin:3.12.0`
 * Added `com.exasol:error-code-crawler-maven-plugin:2.1.3`
 * Added `com.exasol:project-keeper-maven-plugin:5.9.0`
-* Added `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1`
+* Added `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.2`
 * Added `org.apache.maven.plugins:maven-artifact-plugin:3.7.0`
 * Added `org.apache.maven.plugins:maven-clean-plugin:3.5.0`
 * Added `org.apache.maven.plugins:maven-compiler-plugin:3.16.0`
 * Added `org.apache.maven.plugins:maven-deploy-plugin:3.2.0`
-* Added `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3`
+* Added `org.apache.maven.plugins:maven-enforcer-plugin:3.7.0`
 * Added `org.apache.maven.plugins:maven-failsafe-plugin:3.6.1`
 * Added `org.apache.maven.plugins:maven-gpg-plugin:3.2.8`
 * Added `org.apache.maven.plugins:maven-install-plugin:3.2.0`
@@ -42,11 +43,11 @@ Migrated the ResultSet matcher from Hamcrest to AssertJ. Use the new `assertj-re
 * Added `org.apache.maven.plugins:maven-surefire-plugin:3.6.1`
 * Added `org.apache.maven.plugins:maven-toolchains-plugin:3.3.0`
 * Added `org.basepom.maven:duplicate-finder-maven-plugin:2.0.1`
-* Added `org.codehaus.mojo:build-helper-maven-plugin:3.6.2`
-* Added `org.codehaus.mojo:flatten-maven-plugin:1.8.0`
-* Added `org.codehaus.mojo:versions-maven-plugin:2.23.0`
+* Added `org.codehaus.mojo:build-helper-maven-plugin:3.9.0`
+* Added `org.codehaus.mojo:flatten-maven-plugin:1.10.1`
+* Added `org.codehaus.mojo:versions-maven-plugin:2.26.0`
 * Added `org.jacoco:jacoco-maven-plugin:0.8.16`
-* Added `org.sonarsource.scanner.maven:sonar-maven-plugin:5.8.0.7211`
+* Added `org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382`
 * Added `org.sonatype.central:central-publishing-maven-plugin:0.12.0`
 * Added `org.sonatype.ossindex.maven:ossindex-maven-plugin:3.2.0`
 * Added `org.spdx:spdx-maven-plugin:1.0.4`
