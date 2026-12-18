@@ -92,8 +92,8 @@ public final class ResultSetMatcher {
 
     private boolean columnCounterMatches(final int expectedColumnCount, final int actualColumnCount) {
         if (expectedColumnCount != actualColumnCount) {
-            this.expectedDescription = "ResultSet with <" + expectedColumnCount + "> column(s)";
-            this.actualDescription = "ResultSet with <" + actualColumnCount + "> column(s)";
+            this.expectedDescription = describeResultSetSize(expectedColumnCount, "column");
+            this.actualDescription = describeResultSetSize(actualColumnCount, "column");
             return false;
         } else {
             return true;
@@ -112,12 +112,16 @@ public final class ResultSetMatcher {
                 expectedRowCounter = this.rowCounter - 1;
                 actualRowCounter = getRowCounter(this.rowCounter, actualResultSet);
             }
-            this.expectedDescription = "ResultSet with <" + expectedRowCounter + "> row(s)";
-            this.actualDescription = "ResultSet with <" + actualRowCounter + "> row(s)";
+            this.expectedDescription = describeResultSetSize(expectedRowCounter, "row");
+            this.actualDescription = describeResultSetSize(actualRowCounter, "row");
             return false;
         } else {
             return true;
         }
+    }
+
+    private static String describeResultSetSize(final int count, final String unit) {
+        return "ResultSet with <" + count + "> " + unit + "(s)";
     }
 
     private int getRowCounter(final int rowCounter, final ResultSet resultSet) throws SQLException {
@@ -152,18 +156,13 @@ public final class ResultSetMatcher {
     private boolean doesValueMatch(final ResultSet actualRow, final int column, final int resultSetTypeExpected)
             throws SQLException {
         switch (resultSetTypeExpected) {
-            case Types.BIGINT:
-            case Types.SMALLINT:
-            case Types.INTEGER:
+            case Types.BIGINT, Types.SMALLINT, Types.INTEGER:
                 return doesIntegerMatch(actualRow, column);
             case Types.DOUBLE:
                 return doesDoubleMatch(actualRow, column);
             case Types.DECIMAL:
                 return doesDecimalMatch(actualRow, column);
-            case Types.CHAR:
-            case Types.VARCHAR:
-            case EXASOL_INTERVAL_YEAR_TO_MONTHS:
-            case EXASOL_INTERVAL_DAY_TO_SECONDS:
+            case Types.CHAR, Types.VARCHAR, EXASOL_INTERVAL_YEAR_TO_MONTHS, EXASOL_INTERVAL_DAY_TO_SECONDS:
                 return doesStringMatch(actualRow, column);
             case Types.BOOLEAN:
                 return doesBooleanMatch(actualRow, column);
