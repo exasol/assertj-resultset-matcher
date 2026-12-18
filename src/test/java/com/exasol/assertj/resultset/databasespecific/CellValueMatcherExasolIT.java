@@ -15,7 +15,7 @@ import com.exasol.assertj.resultset.AbstractCellValueMatcherTest;
 class CellValueMatcherExasolIT extends AbstractCellValueMatcherTest {
 
     @Container
-    private static final ExasolContainer<? extends ExasolContainer<?>> EXASOL = new ExasolContainer<>().withReuse(true)
+    private static final ExasolContainer EXASOL = new ExasolContainer().withReuse(true)
             .withRequiredServices();
 
     @BeforeAll

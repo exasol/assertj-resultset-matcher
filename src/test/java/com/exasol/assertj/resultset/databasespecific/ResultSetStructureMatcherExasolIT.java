@@ -17,7 +17,7 @@ import com.exasol.assertj.resultset.AbstractResultSetMatcherTest;
 @Testcontainers
 class ResultSetStructureMatcherExasolIT extends AbstractResultSetMatcherTest {
     @Container
-    private static final ExasolContainer<? extends ExasolContainer<?>> EXASOL = new ExasolContainer<>().withReuse(true)
+    private static final ExasolContainer EXASOL = new ExasolContainer().withReuse(true)
             .withRequiredServices();
 
     @BeforeAll
@@ -57,7 +57,7 @@ class ResultSetStructureMatcherExasolIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE TEST.T(COL1 TIMESTAMP)");
         execute("INSERT INTO TEST.T VALUES (TIMESTAMP '2007-03-31 12:59:30.123')");
         try (final ResultSet resultSet = query("SELECT * FROM TEST.T")) {
-            assertDoesNotThrow(() -> table().row(new Condition<Object>(value -> true, "anything")).matches().matches(resultSet));
+            assertDoesNotThrow(() -> table().row(new Condition<>(value -> true, "anything")).matches().matches(resultSet));
         }
     }
 
@@ -82,7 +82,7 @@ class ResultSetStructureMatcherExasolIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE TEST.T(COL1 DATE)");
         execute("INSERT INTO TEST.T VALUES (DATE '2007-03-31')");
         try (final ResultSet resultSet = query("SELECT * FROM TEST.T")) {
-            assertDoesNotThrow(() -> table().row(new Condition<Object>(value -> true, "anything")).matches().matches(resultSet));
+            assertDoesNotThrow(() -> table().row(new Condition<>(value -> true, "anything")).matches().matches(resultSet));
         }
     }
 }
