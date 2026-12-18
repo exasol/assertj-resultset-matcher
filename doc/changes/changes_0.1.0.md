@@ -13,10 +13,11 @@ Migrated the ResultSet matcher from Hamcrest to AssertJ. Use the new `assertj-re
 
 ### Test Dependency Updates
 
-* Added `com.exasol:bucketfs-java:5.0.1`
-* Added `com.exasol:exasol-testcontainers:8.0.2`
+* Added `com.exasol:bucketfs-java:6.0.0`
+* Added `com.exasol:exasol-testcontainers:10.0.0`
 * Added `commons-codec:commons-codec:1.23.0`
 * Added `org.apache.derby:derby:10.17.1.0`
+* Added `org.eclipse.yasson:yasson:3.0.7`
 * Added `org.junit.jupiter:junit-jupiter-params:6.1.3`
 * Added `org.slf4j:slf4j-jdk14:2.0.20`
 * Added `org.testcontainers:testcontainers-junit-jupiter:2.0.5`
