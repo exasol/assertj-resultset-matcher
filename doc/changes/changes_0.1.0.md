@@ -1,4 +1,4 @@
-# AssertJ Resultset Matcher 0.1.0, released 2026-12-02
+# AssertJ Resultset Matcher 0.1.0, released 2026-12-18
 
 Code name: AssertJ Migration
 

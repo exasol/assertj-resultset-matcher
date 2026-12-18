@@ -12,11 +12,11 @@ The library contains AssertJ custom assertions for JDBC `ResultSet` objects. JDB
 
 ## External Interfaces
 
-The public Java API consists of `ResultSetMatcher`, `ResultSetStructureMatcher`, `CellMatcherFactory`, `FuzzyCellMatcher`, `UpcastOnlyCellMatcher`, and `TypeMatchMode`.
+The assertion entry point is `ResultSetAssertions.assertThat(ResultSet)`, which returns a `ResultSetAssert`. Expected tables are defined with `ResultSetStructureMatcher`; cell conditions and type matching are configured through `CellMatcherFactory`, `FuzzyCellMatcher`, `UpcastOnlyCellMatcher`, and `TypeMatchMode`.
 
 ## State and Persistence
 
-The library keeps matcher state only while evaluating an assertion. It has no persistent storage or network interface.
+The library keeps comparison state in memory. It has no persistent storage or network interface.
 
 ## Explicit Non-Goals
 

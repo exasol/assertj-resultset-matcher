@@ -17,8 +17,27 @@ build:
           content:
             name: Set up JDK 21
             id: setup-java
-            uses: actions/setup-java@v5
+            uses: actions/setup-java@v6
             with:
               distribution: temurin
               java-version: 21
               cache: maven
+    - name: "release.yml"
+      stepCustomizations:
+        - action: REPLACE
+          job: release
+          stepId: configure-maven-central-credentials
+          content:
+            name: Set up Maven Central Repository
+            id: configure-maven-central-credentials
+            if: ${{ true }}
+            uses: actions/setup-java@v6
+            with:
+              distribution: temurin
+              java-version: 21
+              cache: maven
+              server-id: maven-central-portal
+              server-username-env-var: MAVEN_USERNAME
+              server-password-env-var: MAVEN_PASSWORD
+              gpg-private-key: ${{ secrets.OSSRH_GPG_SECRET_KEY }}
+              gpg-passphrase-env-var: MAVEN_GPG_PASSPHRASE
