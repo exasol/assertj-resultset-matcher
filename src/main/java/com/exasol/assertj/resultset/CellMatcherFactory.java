@@ -1,6 +1,7 @@
 package com.exasol.assertj.resultset;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 import org.assertj.core.api.Condition;
 
@@ -23,7 +24,7 @@ public class CellMatcherFactory {
     public static Condition<Object> cellMatcher(final Object expectedCellValue, final TypeMatchMode typeMatchMode,
             final BigDecimal fuzzyTolerance) {
         if (expectedCellValue == null) {
-            return new Condition<>(actual -> actual == null, "null value");
+            return new Condition<>(Objects::isNull, "null value");
         } else {
             final FuzzyCellMatcher<Object> valueMatcher = FuzzyCellMatcher.fuzzilyEqualTo(expectedCellValue,
                     fuzzyTolerance);
@@ -34,18 +35,18 @@ public class CellMatcherFactory {
     private static Condition<Object> buildTypeMatcher(final Object expectedCellValue, final TypeMatchMode typeMatchMode,
             final FuzzyCellMatcher<Object> valueMatcher) {
         switch (typeMatchMode) {
-        // [impl->dsn~match-strict-cell-types~1]
-        case STRICT:
-            return new Condition<>(actual -> expectedCellValue.getClass().equals(actual == null ? null : actual.getClass())
-                    && valueMatcher.matches(actual), "value with exact Java type");
-        // [impl->dsn~match-safe-numeric-upcasts~1]
-        case UPCAST_ONLY:
-            final UpcastOnlyCellMatcher<Object> upcast = UpcastOnlyCellMatcher.isOnlyUpcastTo(expectedCellValue);
-            return new Condition<>(actual -> upcast.matches(actual) && valueMatcher.matches(actual), "safely upcastable value");
-        // [impl->dsn~match-values-without-java-type-checks~1]
-        case NO_JAVA_TYPE_CHECK:
-        default:
-            return valueMatcher;
+            // [impl->dsn~match-strict-cell-types~1]
+            case STRICT:
+                return new Condition<>(actual -> expectedCellValue.getClass().equals(actual == null ? null : actual.getClass())
+                        && valueMatcher.matches(actual), "value with exact Java type");
+            // [impl->dsn~match-safe-numeric-upcasts~1]
+            case UPCAST_ONLY:
+                final UpcastOnlyCellMatcher<Object> upcast = UpcastOnlyCellMatcher.isOnlyUpcastTo(expectedCellValue);
+                return new Condition<>(actual -> upcast.matches(actual) && valueMatcher.matches(actual), "safely upcastable value");
+            // [impl->dsn~match-values-without-java-type-checks~1]
+            case NO_JAVA_TYPE_CHECK:
+            default:
+                return valueMatcher;
         }
     }
 }

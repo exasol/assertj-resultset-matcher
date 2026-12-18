@@ -40,7 +40,7 @@ class RowMatcherIT extends AbstractResultSetMatcherTest {
                 .row(1, "a", 1) //
                 .row(greaterThan(0), "b", 3) //
                 .matchesInAnyOrder();
-        try(final ResultSet result = query("SELECT * FROM T")) {
+        try (final ResultSet result = query("SELECT * FROM T")) {
             final AssertionError error = assertThrows(AssertionError.class,
                     () -> anyOrderMatcher.matches(result));
             assertThat(error.getMessage(), startsWith("Row expectation definition 1 tries to validate the value of row 1, "

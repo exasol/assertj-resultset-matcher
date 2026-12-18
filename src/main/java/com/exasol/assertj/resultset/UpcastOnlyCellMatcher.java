@@ -26,6 +26,7 @@ public class UpcastOnlyCellMatcher<T> extends Condition<T> {
     private final T expected;
     private Mismatch lastMismatch;
 
+    @Override
     public boolean matches(final Object actual) {
         this.lastMismatch = null;
         if (actual == null) {
@@ -55,14 +56,14 @@ public class UpcastOnlyCellMatcher<T> extends Condition<T> {
 
     String mismatchDescription() {
         switch (this.lastMismatch) {
-        case FLOAT_DECIMAL_MISMATCH:
-            return "Can not cast from actual floating point to expected non-floating point type.";
-        case ACTUAL_BIGGER_THAN_EXPECTED:
-            return "The actual type is bigger than the expected. You can disable this check by using the NO_JAVA_TYPE_CHECK fuzzy-mode.";
-        case DECIMAL_BIGGER_THAN_FLOATING_POINT:
-            return "Illegal upcast. Upcasts are only allowed from non floating types <= short to float and from types <= integer to double.";
-        default:
-            return "";
+            case FLOAT_DECIMAL_MISMATCH:
+                return "Can not cast from actual floating point to expected non-floating point type.";
+            case ACTUAL_BIGGER_THAN_EXPECTED:
+                return "The actual type is bigger than the expected. You can disable this check by using the NO_JAVA_TYPE_CHECK fuzzy-mode.";
+            case DECIMAL_BIGGER_THAN_FLOATING_POINT:
+                return "Illegal upcast. Upcasts are only allowed from non floating types <= short to float and from types <= integer to double.";
+            default:
+                return "";
         }
     }
 

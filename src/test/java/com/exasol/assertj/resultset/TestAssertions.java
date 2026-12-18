@@ -3,7 +3,8 @@ package com.exasol.assertj.resultset;
 import org.assertj.core.api.Condition;
 
 public final class TestAssertions {
-    private TestAssertions() { }
+    private TestAssertions() {
+    }
 
     public static <T> void assertThat(final T actual, final Condition<?> condition) {
         assertThat("", actual, condition);
@@ -28,6 +29,7 @@ public final class TestAssertions {
     }
 
     public static void assertThat(final String reason, final boolean assertion) {
-        if (!assertion) throw new AssertionError(reason);
+        if (!assertion)
+            throw new AssertionError(reason);
     }
 }

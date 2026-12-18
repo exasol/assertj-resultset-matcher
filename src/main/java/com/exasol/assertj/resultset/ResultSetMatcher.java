@@ -152,28 +152,28 @@ public final class ResultSetMatcher {
     private boolean doesValueMatch(final ResultSet actualRow, final int column, final int resultSetTypeExpected)
             throws SQLException {
         switch (resultSetTypeExpected) {
-        case Types.BIGINT:
-        case Types.SMALLINT:
-        case Types.INTEGER:
-            return doesIntegerMatch(actualRow, column);
-        case Types.DOUBLE:
-            return doesDoubleMatch(actualRow, column);
-        case Types.DECIMAL:
-            return doesDecimalMatch(actualRow, column);
-        case Types.CHAR:
-        case Types.VARCHAR:
-        case EXASOL_INTERVAL_YEAR_TO_MONTHS:
-        case EXASOL_INTERVAL_DAY_TO_SECONDS:
-            return doesStringMatch(actualRow, column);
-        case Types.BOOLEAN:
-            return doesBooleanMatch(actualRow, column);
-        case Types.DATE:
-            return doesDateMatch(actualRow, column);
-        case Types.TIMESTAMP:
-            return doesTimestampMatch(actualRow, column);
-        default:
-            throw new AssertionError("Unknown data type: " + resultSetTypeExpected + " in column " + column
-                    + ". ResultSetMatcher doesn't support comparing this data type yet.");
+            case Types.BIGINT:
+            case Types.SMALLINT:
+            case Types.INTEGER:
+                return doesIntegerMatch(actualRow, column);
+            case Types.DOUBLE:
+                return doesDoubleMatch(actualRow, column);
+            case Types.DECIMAL:
+                return doesDecimalMatch(actualRow, column);
+            case Types.CHAR:
+            case Types.VARCHAR:
+            case EXASOL_INTERVAL_YEAR_TO_MONTHS:
+            case EXASOL_INTERVAL_DAY_TO_SECONDS:
+                return doesStringMatch(actualRow, column);
+            case Types.BOOLEAN:
+                return doesBooleanMatch(actualRow, column);
+            case Types.DATE:
+                return doesDateMatch(actualRow, column);
+            case Types.TIMESTAMP:
+                return doesTimestampMatch(actualRow, column);
+            default:
+                throw new AssertionError("Unknown data type: " + resultSetTypeExpected + " in column " + column
+                        + ". ResultSetMatcher doesn't support comparing this data type yet.");
         }
     }
 
