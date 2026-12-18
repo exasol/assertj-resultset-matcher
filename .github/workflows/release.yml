@@ -70,7 +70,6 @@ jobs:
           persist-credentials: true # Required for pushing tag for the release
       - name: Set up Maven Central Repository
         id: configure-maven-central-credentials
-        if: ${{ true }}
         uses: actions/setup-java@v6
         with: {
           distribution: temurin,
