@@ -76,7 +76,7 @@ A minimal test would then look as in the example below.
 ```java
 import java.sql.ResultSet;
 
-import static org.itsallcode.assertj.multiline.ResultSetMatcher.equalToResultSet;
+import static com.exasol.assertj.resultset.ResultSetMatcher.equalToResultSet;
 import static org.assertj.core.api.Assertions.assertThat;
 
 // ...
@@ -108,7 +108,7 @@ CREATE TABLE Customers (ID INTEGER, FIRSTNAME VARCHAR(40), LASTNAME VARCHAR(40))
 A minimal test would then look as in the example below. We removed all parts that are non-essential for understanding the code (e.g. imports that are not matcher-related).
 
 ```java
-import static org.itsallcode.assertj.multiline.ResultSetStructureMatcher.table;
+import static com.exasol.assertj.resultset.ResultSetStructureMatcher.table;
 import static org.assertj.core.api.Assertions.assertThat;
 
 // ...

@@ -1,5 +1,5 @@
 error-tags:
   AJRM:
     packages:
-      - org.itsallcode.assertj.multiline
+      - com.exasol.assertj.resultset
     highest-index: 1

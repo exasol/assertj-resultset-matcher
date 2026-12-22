@@ -23,7 +23,7 @@ This project provides AssertJ assertions that compare JDBC result sets (`java.sq
 
 ```java
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.itsallcode.assertj.multiline.ResultSetStructureMatcher.table;
+import static com.exasol.assertj.resultset.ResultSetStructureMatcher.table;
 
 class MyTest {
     @Test
