@@ -6,6 +6,7 @@ import java.util.*;
 import java.util.logging.Logger;
 
 import org.assertj.core.api.Condition;
+import org.assertj.core.description.TextDescription;
 
 /**
  * AssertJ condition that compares JDBC result sets against Java object structures.
@@ -321,7 +322,7 @@ public class ResultSetStructureMatcher extends Condition<ResultSet> {
     }
 
     /**
-     * Builder for a {@link ResultSetMatcher} that ignores the column metadata.
+     * Create an expected-table condition that ignores column types.
      *
      * @return Builder instance
      */
@@ -330,7 +331,7 @@ public class ResultSetStructureMatcher extends Condition<ResultSet> {
     }
 
     /**
-     * Builder for a {@link ResultSetMatcher} that ignores the column metadata.
+     * Create an expected-table condition that ignores column types.
      *
      * @param types description of the expected result set columns
      *
@@ -345,22 +346,23 @@ public class ResultSetStructureMatcher extends Condition<ResultSet> {
     }
 
     /**
-     * Builder for {@link ResultSetStructureMatcher} objects.
+     * Expected-table condition and fluent builder.
      */
-    public static final class Builder {
+    public static final class Builder extends Condition<ResultSet> {
         private final List<List<Object>> expectedTable = new ArrayList<>();
         private int rows = 0;
         private List<Column> expectedColumns = new ArrayList<>();
-        private TypeMatchMode typeMatchMode;
+        private TypeMatchMode typeMatchMode = TypeMatchMode.STRICT;
         private BigDecimal tolerance = BigDecimal.ZERO;
         private Calendar calendar;
         private boolean requireSameOrder = true;
+        private ResultSetStructureMatcher lastMatcher;
 
         /**
          * Create a new instance of a {@link ResultSetStructureMatcher.Builder}.
          */
         public Builder() {
-            // intentionally empty
+            super("expected result-set table");
         }
 
         /**
@@ -439,45 +441,56 @@ public class ResultSetStructureMatcher extends Condition<ResultSet> {
         }
 
         /**
-         * Create a new matcher that matches cell types strictly.
+         * Ignore the order of result rows.
          *
-         * @return matcher
+         * @return this condition
          */
-        public ResultSetStructureMatcher matches() {
-            return matches(TypeMatchMode.STRICT);
-        }
-
-        /**
-         * Create a new matcher that matches cell types depending on type match mode.
-         * 
-         * @param typeMatchMode mode for type matching
-         * @return matcher
-         */
-        public ResultSetStructureMatcher matches(final TypeMatchMode typeMatchMode) {
-            this.typeMatchMode = typeMatchMode;
-            return new ResultSetStructureMatcher(this);
-        }
-
-        /**
-         * Create a matcher that ignores the order of the result rows with strict cell type checking.
-         * 
-         * @return matcher the new matcher
-         */
-        public ResultSetStructureMatcher matchesInAnyOrder() {
-            return matchesInAnyOrder(TypeMatchMode.STRICT);
-        }
-
-        /**
-         * Create a matcher that ignores the order of the result rows with a given type match mode.
-         * 
-         * @param typeMatchMode mode for type matching
-         * @return matcher the new matcher
-         */
-        public ResultSetStructureMatcher matchesInAnyOrder(final TypeMatchMode typeMatchMode) {
+        public Builder inAnyOrder() {
             this.requireSameOrder = false;
-            this.typeMatchMode = typeMatchMode;
-            return new ResultSetStructureMatcher(this);
+            return this;
         }
 
+        /**
+         * Select how Java cell types are compared.
+         *
+         * @param mode type matching mode
+         * @return this condition
+         */
+        public Builder withTypeMatchMode(final TypeMatchMode mode) {
+            this.typeMatchMode = Objects.requireNonNull(mode, "mode");
+            return this;
+        }
+
+        @Override
+        public boolean matches(final ResultSet actual) {
+            this.lastMatcher = new ResultSetStructureMatcher(this);
+            if (actual == null) {
+                describedAs(new TextDescription("%s but was null", this.lastMatcher.expectedDescription()));
+                return false;
+            }
+            final boolean matched = this.lastMatcher.matches(actual);
+            describedAs(matched ? new TextDescription("%s", this.lastMatcher.expectedDescription())
+                    : new TextDescription("%s but was %s",
+                            this.lastMatcher.expectedDescription(), this.lastMatcher.actualDescription()));
+            return matched;
+        }
+
+        /**
+         * Describe the expected table after a comparison.
+         *
+         * @return expected table description
+         */
+        public String expectedDescription() {
+            return this.lastMatcher.expectedDescription();
+        }
+
+        /**
+         * Describe the actual table after a comparison.
+         *
+         * @return actual table description
+         */
+        public String actualDescription() {
+            return this.lastMatcher.actualDescription();
+        }
     }
 }

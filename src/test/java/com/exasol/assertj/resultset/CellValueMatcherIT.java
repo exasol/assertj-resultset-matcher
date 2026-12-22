@@ -1,8 +1,6 @@
 package com.exasol.assertj.resultset;
 
-import static com.exasol.assertj.resultset.TestAssertions.assertThat;
-import static com.exasol.assertj.resultset.TestConditions.endsWith;
-import static com.exasol.assertj.resultset.TestConditions.equalTo;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -38,19 +36,17 @@ class CellValueMatcherIT extends AbstractCellValueMatcherTest {
     // [itest->dsn~match-safe-numeric-upcasts~1]
     @Test
     void testFuzzyUpcastOnlyMismatch() {
-        final AssertionError error = assertTypeFuzzyMismatch("INTEGER", "12",
-                UpcastOnlyCellMatcher.isOnlyUpcastTo((short) 12));
-        assertThat(error.getMessage(), endsWith(
-                "expected was type that can safely be cast to java.lang.Short but was <12>"));
+        assertTypeFuzzyMismatch("INTEGER", "12", UpcastOnlyCellMatcher.isOnlyUpcastTo((short) 12),
+                error -> assertThat(error.getMessage()).endsWith(
+                        "expected was type that can safely be cast to java.lang.Short but was <12>"));
     }
 
     // [itest->dsn~match-safe-numeric-upcasts~1]
     @Test
     void testFuzzyUpcastOnlyMismatchToFloat() {
-        final AssertionError error = assertTypeFuzzyMismatch("INTEGER", "12",
-                UpcastOnlyCellMatcher.isOnlyUpcastTo(12.0f));
-        assertThat(error.getMessage(), endsWith(
-                "expected was type that can safely be cast to java.lang.Float but was <12>"));
+        assertTypeFuzzyMismatch("INTEGER", "12", UpcastOnlyCellMatcher.isOnlyUpcastTo(12.0f),
+                error -> assertThat(error.getMessage()).endsWith(
+                        "expected was type that can safely be cast to java.lang.Float but was <12>"));
     }
 
     // [itest->dsn~match-safe-numeric-upcasts~1]
@@ -74,11 +70,10 @@ class CellValueMatcherIT extends AbstractCellValueMatcherTest {
     // [itest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testFuzzyMismatchVarcharToInt() {
-        final AssertionError assertionError = assertTypeFuzzyMismatch("VARCHAR(5)", "'test'",
-                FuzzyCellMatcher.fuzzilyEqualTo(12));
-        assertThat(assertionError.getMessage(), equalTo("\nExpected: ResultSet with <1> rows and <1> columns\n     "
-                + "but: ResultSet with <1> rows and <1> columns where content deviates starting row <1>, column <1>: "
-                + "expected was a value equal to <12> but was <test>"));
+        assertTypeFuzzyMismatch("VARCHAR(5)", "'test'", FuzzyCellMatcher.fuzzilyEqualTo(12),
+                error -> assertThat(error.getMessage()).contains("to be ResultSet with <1> rows and <1> columns but was "
+                        + "ResultSet with <1> rows and <1> columns where content deviates starting row <1>, column <1>: "
+                        + "expected was a value equal to <12> but was <test>"));
     }
 
     // [itest->dsn~match-safe-numeric-upcasts~1]

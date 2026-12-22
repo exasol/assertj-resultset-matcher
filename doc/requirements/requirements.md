@@ -40,7 +40,7 @@ Needs: req
 ### Compare Result-Set Structure and Values
 `req~compare-result-set-content~2`
 
-`ResultSetAssert` compares column count, JDBC column types, row count, and cell values of two result sets in row order, and reports the first mismatch.
+The result-set condition compares column count, JDBC column types, row count, and cell values of two result sets in row order, and reports the first mismatch.
 
 Covers:
 - `feat~compare-result-sets~2`
@@ -153,7 +153,7 @@ Needs: scn
 `scn~equal-result-sets-match~2`
 
 **Given** two result sets with equal structure and values
-**When** a test author compares them with `ResultSetAssert`
+**When** a test author compares them with the result-set condition
 **Then** the assertion matches
 
 Covers:
@@ -166,7 +166,7 @@ Needs: dsn
 
 **Given** a result set
 **And** an expected table with equal ordered rows
-**When** a test author applies `matches()`
+**When** AssertJ evaluates the table condition
 **Then** the assertion matches
 
 Covers:
@@ -179,7 +179,7 @@ Needs: dsn
 `scn~ordered-mismatch-reports-deviation~1`
 
 **Given** an expected table with a different row, cell, or specified column type
-**When** a test author applies `matches()`
+**When** AssertJ evaluates the table condition
 **Then** the mismatch description identifies the deviation
 
 Covers:
@@ -191,7 +191,7 @@ Needs: dsn
 `scn~unordered-rows-match-exactly-once~1`
 
 **Given** result rows in a different order from an expected table
-**When** a test author applies `matchesInAnyOrder()`
+**When** AssertJ evaluates the table condition configured with `inAnyOrder()`
 **Then** the assertion matches when every expected row has exactly one result-row match
 
 Covers:

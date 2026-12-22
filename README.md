@@ -22,15 +22,15 @@ This project provides AssertJ assertions that compare JDBC result sets (`java.sq
 # In a Nutshell
 
 ```java
-import static com.exasol.assertj.resultset.ResultSetAssertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
 import static com.exasol.assertj.resultset.ResultSetStructureMatcher.table;
 
 class MyTest {
     @Test
     void testCustomerTableContents() {
         // Preparation: Create a JDBC statement and store the reference in variable 'statement'
-        final ResulSet result = statement.executeQuery("SELECT * FROM CUSTOMERS");
-        assertThat(result).matches(table("INTEGER", "VARCHAR", "VARCHAR")
+        final ResultSet result = statement.executeQuery("SELECT * FROM CUSTOMERS");
+        assertThat(result).is(table("INTEGER", "VARCHAR", "VARCHAR")
                 .row(1, "JOHN", "DOE")
                 .row(2, "JANE", "SMITH"));
     }

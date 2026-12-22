@@ -5,14 +5,14 @@
 ```plantuml
 @startuml
 component "AssertJ assertion" as AssertJ
-component "ResultSetAssert" as ResultSetAssert
+component "Result-set conditions" as Conditions
 component "ResultSet comparison helpers" as Comparison
 component "CellMatcherFactory" as Factory
 database "JDBC ResultSet" as ResultSet
-AssertJ --> ResultSetAssert
-ResultSetAssert --> Comparison
+AssertJ --> Conditions
+Conditions --> Comparison
 Comparison --> Factory
-ResultSetAssert --> ResultSet
+Conditions --> ResultSet
 Comparison --> ResultSet
 @enduml
 ```
@@ -21,11 +21,12 @@ Comparison --> ResultSet
 
 ### Result-Set Assertion
 
-`ResultSetAssert` compares metadata, rows, and supported JDBC cell types of two result sets through AssertJ assertions.
+The result-set condition compares metadata, rows, and supported JDBC cell types of two result sets through AssertJ assertions.
 
 ### Expected-Table Definition and Builder
 
-`ResultSetStructureMatcher.Builder` records expected column descriptions, rows, ordering, calendar, tolerance, and type mode. `ResultSetAssert` evaluates that definition against one result set.
+`ResultSetStructureMatcher.Builder` records expected column descriptions, rows, ordering, calendar, tolerance, and type mode.
+The builder evaluates that definition against one result set.
 
 ### Cell Matchers
 

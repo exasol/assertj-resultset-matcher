@@ -1,16 +1,16 @@
 package com.exasol.assertj.resultset;
 
-import static com.exasol.assertj.resultset.ResultSetMatcher.matchesResultSet;
-import static com.exasol.assertj.resultset.TestAssertions.assertThat;
-import static com.exasol.assertj.resultset.TestConditions.equalTo;
+import static com.exasol.assertj.resultset.ResultSetMatcher.equalToResultSet;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+import org.assertj.core.api.ObjectAssert;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.opentest4j.MultipleFailuresError;
@@ -35,7 +35,20 @@ class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
         // Derby doesn't support two opened result sets on one statement, so we create one more statement.
         final Statement statement2 = this.connection.createStatement();
         final ResultSet actual = statement2.executeQuery("SELECT * FROM SIMPLE_TABLE");
-        assertThat("equal result sets", matchesResultSet(expected).matches(actual));
+        assertThat(actual).is(equalToResultSet(expected));
+    }
+
+    @Test
+    void testConditionReportsMismatchThroughAssertJ() throws SQLException {
+        execute("CREATE TABLE EXPECTED_COLUMNS(A INTEGER, B INTEGER)");
+        execute("CREATE TABLE ACTUAL_COLUMNS(A INTEGER)");
+        final ResultSet expected = query("SELECT * FROM EXPECTED_COLUMNS");
+        final Statement otherStatement = this.connection.createStatement();
+        final ResultSet actual = otherStatement.executeQuery("SELECT * FROM ACTUAL_COLUMNS");
+        final ResultSetMatcher matcher = equalToResultSet(expected);
+        final ObjectAssert<ResultSet> objectAssert = assertThat(actual);
+        final AssertionError error = assertThrows(AssertionError.class, () -> objectAssert.is(matcher));
+        assertThat(error.getMessage()).contains("ResultSet with <2> column(s)", "ResultSet with <1> column(s)");
     }
 
     // [itest->dsn~compare-equal-result-sets~2]
@@ -55,20 +68,19 @@ class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
 
     private void assertMismatch(final ResultSet actual, final ResultSet expected, final String expectedDescription,
             final String expectedMismatchDescription) throws MultipleFailuresError {
-        final ResultSetMatcher matcher = matchesResultSet(expected);
-        assertAll(() -> assertThat("expected mismatch", !matcher.matches(actual)), //
+        final ResultSetMatcher matcher = equalToResultSet(expected);
+        assertAll(() -> assertThat(matcher.matches(actual)).as("expected mismatch").isFalse(), //
                 () -> assertDescribeTo(matcher, expectedDescription), //
-                () -> assertDescribeMismatch(matcher, actual, expectedMismatchDescription));
+                () -> assertDescribeMismatch(matcher, expectedMismatchDescription));
     }
 
     private void assertDescribeTo(final ResultSetMatcher matcher, final String expectedDescription) {
-        assertThat(matcher.expectedDescription(), equalTo(expectedDescription));
+        assertThat(matcher.expectedDescription()).isEqualTo(expectedDescription);
     }
 
-    private void assertDescribeMismatch(final ResultSetMatcher matcher, final ResultSet actual,
+    private void assertDescribeMismatch(final ResultSetMatcher matcher,
             final String expectedDescription) {
-        matcher.matches(actual);
-        assertThat(matcher.actualDescription(), equalTo(expectedDescription));
+        assertThat(matcher.actualDescription()).isEqualTo(expectedDescription);
     }
 
     // [itest->dsn~compare-equal-result-sets~2]

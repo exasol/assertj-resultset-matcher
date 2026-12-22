@@ -42,10 +42,9 @@ class ResultSetStructureMatcherExasolIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE TEST.T(COL1 TIMESTAMP)");
         execute("INSERT INTO TEST.T VALUES (TIMESTAMP '2007-03-31 12:59:30.123')");
         final Timestamp expected = new Timestamp(1175345970123L);
-        assertThat(query("SELECT * FROM TEST.T")).is(table() //
-                .row(expected) //
-                .withUtcCalendar()//
-                .matches());
+        assertThat(query("SELECT * FROM TEST.T")).is(table()
+                .row(expected)
+                .withUtcCalendar());
     }
 
     // Testing without calendar is dangerous, because while you might assume you are testing a bare timestamp, Java
@@ -57,7 +56,7 @@ class ResultSetStructureMatcherExasolIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE TEST.T(COL1 TIMESTAMP)");
         execute("INSERT INTO TEST.T VALUES (TIMESTAMP '2007-03-31 12:59:30.123')");
         try (final ResultSet resultSet = query("SELECT * FROM TEST.T")) {
-            assertDoesNotThrow(() -> table().row(new Condition<>(value -> true, "anything")).matches().matches(resultSet));
+            assertDoesNotThrow(() -> table().row(new Condition<>(value -> true, "anything")).matches(resultSet));
         }
     }
 
@@ -67,10 +66,9 @@ class ResultSetStructureMatcherExasolIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE TEST.T(COL1 DATE)");
         execute("INSERT INTO TEST.T VALUES (DATE '2007-03-31')");
         final Date expected = new Date(1175345970123L);
-        assertThat(query("SELECT * FROM TEST.T")).is(table() //
-                .row(expected) //
-                .withUtcCalendar()//
-                .matches());
+        assertThat(query("SELECT * FROM TEST.T")).is(table()
+                .row(expected)
+                .withUtcCalendar());
     }
 
     // Testing without calendar is dangerous, because while you might assume you are testing a bare timestamp, Java
@@ -82,7 +80,7 @@ class ResultSetStructureMatcherExasolIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE TEST.T(COL1 DATE)");
         execute("INSERT INTO TEST.T VALUES (DATE '2007-03-31')");
         try (final ResultSet resultSet = query("SELECT * FROM TEST.T")) {
-            assertDoesNotThrow(() -> table().row(new Condition<>(value -> true, "anything")).matches().matches(resultSet));
+            assertDoesNotThrow(() -> table().row(new Condition<>(value -> true, "anything")).matches(resultSet));
         }
     }
 }
