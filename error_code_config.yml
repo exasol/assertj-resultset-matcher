@@ -1,0 +1,5 @@
+error-tags:
+  AJRM:
+    packages:
+      - com.exasol.assertj.resultset
+    highest-index: 1
