@@ -2,7 +2,8 @@
 
 ## Main Technical Approach
 
-The library implements `ResultSetAssert`, an AssertJ `AbstractAssert` specialization created by `ResultSetAssertions.assertThat(ResultSet)`. `ResultSetAssert` compares two result sets directly or evaluates a `ResultSetStructureMatcher` expected-table definition. Existing matching algorithms are internal helpers so assertion failures use AssertJ diagnostics.
+The library provides AssertJ conditions evaluated by `assertThat(resultSet).is(condition)`.
+Conditions compare two result sets or evaluate an expected-table definition and retain mismatch details for AssertJ failure messages.
 
 ## Key Quality Drivers
 
@@ -10,7 +11,7 @@ Diagnostic mismatch descriptions, Java 17 compatibility, and integration-test us
 
 ## Reuse of Existing Facilities
 
-The implementation uses JDBC metadata and getters, AssertJ custom assertions and `Condition` composition, JUnit tests, and Maven packaging.
+The implementation uses JDBC metadata and getters, AssertJ `Condition` composition, JUnit tests, and Maven packaging.
 
 ## Data and Control Flow Strategy
 

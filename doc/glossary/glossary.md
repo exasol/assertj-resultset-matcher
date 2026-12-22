@@ -6,7 +6,7 @@ A `java.sql.ResultSet` returned by a JDBC query.
 
 ## Result-Set Assertion
 
-An AssertJ custom assertion, created with `ResultSetAssertions.assertThat(ResultSet)`, that validates a JDBC result set.
+An AssertJ condition, evaluated with `assertThat(resultSet).is(condition)`, that validates a JDBC result set.
 
 ## Expected Table
 

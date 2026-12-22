@@ -7,7 +7,7 @@
 
 **Given** an actual result set
 **And** an expected result set
-**When** `ResultSetAssert` evaluates the assertion
+**When** the result-set condition evaluates the assertion
 **Then** it compares column count, JDBC type, row count, and supported cell values in row order
 **And** records the first mismatch
 
@@ -22,7 +22,7 @@ Needs: impl, itest
 `dsn~build-and-match-ordered-rows~1`
 
 **Given** a builder with expected rows and optional column types
-**When** `matches()` creates and evaluates a structure matcher
+**When** AssertJ evaluates the table condition
 **Then** the matcher validates metadata and each expected row in definition order
 
 Covers:

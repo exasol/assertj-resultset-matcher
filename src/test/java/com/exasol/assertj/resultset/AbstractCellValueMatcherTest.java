@@ -1,12 +1,12 @@
 package com.exasol.assertj.resultset;
 
 import static com.exasol.assertj.resultset.ResultSetStructureMatcher.table;
-import static com.exasol.assertj.resultset.TestAssertions.assertThat;
-import static com.exasol.assertj.resultset.TestConditions.endsWith;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.function.Consumer;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -61,16 +61,23 @@ public abstract class AbstractCellValueMatcherTest extends AbstractResultSetMatc
         execute("INSERT INTO " + testTableName + " VALUES (" + actualValueSql + ")");
         final ResultSetStructureMatcher.Builder row = table().row(expectedValue);
         if (fuzzy) {
-            assertThat(query("SELECT * FROM " + testTableName), row.matches(TypeMatchMode.NO_JAVA_TYPE_CHECK));
+            assertThat(query("SELECT * FROM " + testTableName)).is(row.withTypeMatchMode(TypeMatchMode.NO_JAVA_TYPE_CHECK));
         } else {
-            assertThat(query("SELECT * FROM " + testTableName), row.matches());
+            assertThat(query("SELECT * FROM " + testTableName)).is(row);
         }
     }
 
-    protected AssertionError assertTypeFuzzyMismatch(final String columnType, final String actualValueSql,
+    protected void assertTypeFuzzyMismatch(final String columnType, final String actualValueSql,
             final Object expectedValue) {
-        return assertThrows(AssertionError.class,
+        assertTypeFuzzyMismatch(columnType, actualValueSql, expectedValue, error -> {
+        });
+    }
+
+    protected void assertTypeFuzzyMismatch(final String columnType, final String actualValueSql,
+            final Object expectedValue, final Consumer<AssertionError> checkError) {
+        final AssertionError error = assertThrows(AssertionError.class,
                 () -> assertTypeMatch(columnType, actualValueSql, expectedValue, true));
+        checkError.accept(error);
     }
 
     // [itest->dsn~match-values-without-java-type-checks~1]
@@ -198,9 +205,9 @@ public abstract class AbstractCellValueMatcherTest extends AbstractResultSetMatc
     // [itest->dsn~match-cells-with-numeric-tolerance~1]
     @Test
     void testFuzzyMismatchDecimalWithTolerance() {
-        final AssertionError exception = assertTypeFuzzyMismatch("DECIMAL(30,3)", "26.81",
-                FuzzyCellMatcher.fuzzilyEqualTo(26.83, BigDecimal.valueOf(0.015)));
-        assertThat(exception.getMessage(), endsWith(
-                "ResultSet with <1> rows and <1> columns where content deviates starting row <1>, column <1>: expected was a value close to <26.83> (tolerance: +/- <0.015>) but was <26.810>"));
+        assertTypeFuzzyMismatch("DECIMAL(30,3)", "26.81",
+                FuzzyCellMatcher.fuzzilyEqualTo(26.83, BigDecimal.valueOf(0.015)),
+                error -> assertThat(error.getMessage()).endsWith(
+                        "ResultSet with <1> rows and <1> columns where content deviates starting row <1>, column <1>: expected was a value close to <26.83> (tolerance: +/- <0.015>) but was <26.810>"));
     }
 }

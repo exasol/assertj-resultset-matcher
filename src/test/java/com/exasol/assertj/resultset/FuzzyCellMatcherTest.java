@@ -64,10 +64,9 @@ class FuzzyCellMatcherTest {
         final Timestamp timestamp1 = new Timestamp(1632320218000L);
         final Timestamp timestamp2 = new Timestamp(1632320518000L);
         final FuzzyCellMatcher<Timestamp> matcher = FuzzyCellMatcher.fuzzilyEqualTo(timestamp2);
-        final AssertionError assertionError = assertThrows(AssertionError.class,
-                () -> TestAssertions.assertThat(timestamp1, matcher));
-        assertThat(assertionError.getMessage()).isEqualTo(
-                "\nExpected: a value equal to <2021-09-22T14:21:58Z>\n     but: was <2021-09-22T14:16:58Z>");
+        assertThat(matcher.matches(timestamp1)).isFalse();
+        assertThat(matcher).hasToString("a value equal to <2021-09-22T14:21:58Z>");
+        assertThat(matcher.mismatchDescription(timestamp1)).isEqualTo(" was <2021-09-22T14:16:58Z>");
     }
 
     // [utest->dsn~render-temporal-mismatch-values-in-utc~2]
@@ -76,10 +75,9 @@ class FuzzyCellMatcherTest {
         final Date timestamp1 = new Date(1632320218000L);
         final Date timestamp2 = new Date(1632520218000L);
         final FuzzyCellMatcher<Date> matcher = FuzzyCellMatcher.fuzzilyEqualTo(timestamp2);
-        final AssertionError assertionError = assertThrows(AssertionError.class,
-                () -> TestAssertions.assertThat(timestamp1, matcher));
-        assertThat(assertionError.getMessage())
-                .isEqualTo("\nExpected: a value equal to <2021-09-24>\n     but: was <2021-09-22>");
+        assertThat(matcher.matches(timestamp1)).isFalse();
+        assertThat(matcher).hasToString("a value equal to <2021-09-24>");
+        assertThat(matcher.mismatchDescription(timestamp1)).isEqualTo(" was <2021-09-22>");
     }
 
     // [utest->dsn~match-values-without-java-type-checks~1]
@@ -99,7 +97,7 @@ class FuzzyCellMatcherTest {
     // [utest->dsn~match-values-without-java-type-checks~1]
     @Test
     void testBooleanIntegerMatch() {
-        final Integer nullValue = null;
+        final Boolean nullValue = null;
         assertThat(nullValue).is(FuzzyCellMatcher.fuzzilyEqualTo(nullValue));
     }
 }

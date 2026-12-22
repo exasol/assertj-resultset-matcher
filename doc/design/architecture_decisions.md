@@ -1,8 +1,10 @@
 # Architecture Decisions
 
-## AssertJ Custom Assertion Integration
+## AssertJ Condition Integration
 
-`ResultSetAssertions.assertThat(ResultSet)` creates a `ResultSetAssert` custom assertion extending AssertJ's `AbstractAssert`. The assertion API exposes result-set comparison and expected-table operations fluently, preserves diagnostic details, and reports mismatches through AssertJ assertion failures. Comparison helpers evaluate expected-table definitions; they do not form the assertion entry point.
+AssertJ’s `assertThat(resultSet).is(condition)` evaluates a result-set condition.
+The assertion API exposes result-set comparison and expected-table operations fluently, preserves diagnostic details, and reports mismatches through AssertJ assertion failures.
+The table builder is itself a condition and records mismatch details during a single pass.
 
 ## Forward-Only Result Sets
 

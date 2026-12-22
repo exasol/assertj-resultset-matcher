@@ -5,12 +5,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import static com.exasol.assertj.resultset.TestAssertions.assertThat;
-import static com.exasol.assertj.resultset.TestConditions.*;
+import static org.assertj.core.api.Assertions.assertThat;
+import org.assertj.core.api.Condition;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -35,17 +34,17 @@ class RowMatcherIT extends AbstractResultSetMatcherTest {
             throws SQLException {
         execute("CREATE TABLE T(I INTEGER, V VARCHAR(20))");
         execute("INSERT INTO T VALUES (1, 'a'), (2, 'b')");
-        final ResultSetStructureMatcher anyOrderMatcher = ResultSetStructureMatcher //
+        final ResultSetStructureMatcher.Builder anyOrderMatcher = ResultSetStructureMatcher //
                 .table()//
                 .row(1, "a", 1) //
-                .row(greaterThan(0), "b", 3) //
-                .matchesInAnyOrder();
+                .row(new Condition<Integer>(value -> value > 0, "greater than 0"), "b", 3) //
+                .inAnyOrder();
         try (final ResultSet result = query("SELECT * FROM T")) {
             final AssertionError error = assertThrows(AssertionError.class,
                     () -> anyOrderMatcher.matches(result));
-            assertThat(error.getMessage(), startsWith("Row expectation definition 1 tries to validate the value of row 1, "
+            assertThat(error.getMessage()).startsWith("Row expectation definition 1 tries to validate the value of row 1, "
                     + "column 3 but that value can't be read from the result set. "
-                    + "This usually means the column does not exist. \nCaused by SQL error:"));
+                    + "This usually means the column does not exist. \nCaused by SQL error:");
         }
     }
 
@@ -56,16 +55,16 @@ class RowMatcherIT extends AbstractResultSetMatcherTest {
             throws SQLException {
         execute("CREATE TABLE T(I INTEGER, V VARCHAR(20))");
         execute("INSERT INTO T VALUES (1, 'A'), (2, 'B')");
-        final ResultSetStructureMatcher orderedMatcher = ResultSetStructureMatcher //
+        final ResultSetStructureMatcher.Builder orderedMatcher = ResultSetStructureMatcher //
                 .table()//
                 .row(1, "A", 1) //
-                .row(greaterThan(0), "B", 3) //
-                .matches();
+                .row(new Condition<Integer>(value -> value > 0, "greater than 0"), "B", 3) //
+        ;
         try (final ResultSet result = query("SELECT * FROM T")) {
             final AssertionError error = assertThrows(AssertionError.class, () -> orderedMatcher.matches(result));
-            assertThat(error.getMessage(), startsWith("Row expectation definition 1 tries to validate the value of row 1, "
+            assertThat(error.getMessage()).startsWith("Row expectation definition 1 tries to validate the value of row 1, "
                     + "column 3 but that value can't be read from the result set. "
-                    + "This usually means the column does not exist. \nCaused by SQL error:"));
+                    + "This usually means the column does not exist. \nCaused by SQL error:");
 
         }
     }

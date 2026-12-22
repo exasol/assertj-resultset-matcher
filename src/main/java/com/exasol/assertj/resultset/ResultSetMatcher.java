@@ -3,10 +3,13 @@ package com.exasol.assertj.resultset;
 import java.math.BigDecimal;
 import java.sql.*;
 
+import org.assertj.core.api.Condition;
+import org.assertj.core.description.TextDescription;
+
 /**
  * This matcher compares two result sets.
  */
-public final class ResultSetMatcher {
+public final class ResultSetMatcher extends Condition<ResultSet> {
     private static final int EXASOL_INTERVAL_DAY_TO_SECONDS = -104;
     private static final int EXASOL_INTERVAL_YEAR_TO_MONTHS = -103;
     private final ResultSet expectedResultSet;
@@ -20,6 +23,7 @@ public final class ResultSetMatcher {
      * @param expectedResultSet expected Result Set
      */
     public ResultSetMatcher(final ResultSet expectedResultSet) {
+        super("equal result set");
         this.expectedResultSet = expectedResultSet;
     }
 
@@ -29,7 +33,7 @@ public final class ResultSetMatcher {
      * @param expectedResultSet expected result set
      * @return an instance of {@link ResultSetMatcher}
      */
-    public static ResultSetMatcher matchesResultSet(final ResultSet expectedResultSet) {
+    public static ResultSetMatcher equalToResultSet(final ResultSet expectedResultSet) {
         return new ResultSetMatcher(expectedResultSet);
     }
 
@@ -40,9 +44,17 @@ public final class ResultSetMatcher {
      * @return {@code true} when the result sets match
      */
     // [impl->dsn~compare-equal-result-sets~2]
+    @Override
     public boolean matches(final ResultSet actualResultSet) {
+        if (actualResultSet == null || this.expectedResultSet == null) {
+            describedAs(new TextDescription("equal result set but one result set was null"));
+            return false;
+        }
         try {
-            return assertEqualResultSets(actualResultSet);
+            final boolean matched = assertEqualResultSets(actualResultSet);
+            describedAs(matched ? new TextDescription("equal result set")
+                    : new TextDescription("%s but was %s", this.expectedDescription, this.actualDescription));
+            return matched;
         } catch (final SQLException exception) {
             throw new AssertionError(
                     "Assertion failed due to an unexpected SQL exception. Cause: " + exception.getSQLState(),
@@ -155,25 +167,18 @@ public final class ResultSetMatcher {
 
     private boolean doesValueMatch(final ResultSet actualRow, final int column, final int resultSetTypeExpected)
             throws SQLException {
-        switch (resultSetTypeExpected) {
-            case Types.BIGINT, Types.SMALLINT, Types.INTEGER:
-                return doesIntegerMatch(actualRow, column);
-            case Types.DOUBLE:
-                return doesDoubleMatch(actualRow, column);
-            case Types.DECIMAL:
-                return doesDecimalMatch(actualRow, column);
-            case Types.CHAR, Types.VARCHAR, EXASOL_INTERVAL_YEAR_TO_MONTHS, EXASOL_INTERVAL_DAY_TO_SECONDS:
-                return doesStringMatch(actualRow, column);
-            case Types.BOOLEAN:
-                return doesBooleanMatch(actualRow, column);
-            case Types.DATE:
-                return doesDateMatch(actualRow, column);
-            case Types.TIMESTAMP:
-                return doesTimestampMatch(actualRow, column);
-            default:
-                throw new AssertionError("Unknown data type: " + resultSetTypeExpected + " in column " + column
-                        + ". ResultSetMatcher doesn't support comparing this data type yet.");
-        }
+        return switch (resultSetTypeExpected) {
+            case Types.BIGINT, Types.SMALLINT, Types.INTEGER -> doesIntegerMatch(actualRow, column);
+            case Types.DOUBLE -> doesDoubleMatch(actualRow, column);
+            case Types.DECIMAL -> doesDecimalMatch(actualRow, column);
+            case Types.CHAR, Types.VARCHAR, EXASOL_INTERVAL_YEAR_TO_MONTHS, EXASOL_INTERVAL_DAY_TO_SECONDS ->
+                    doesStringMatch(actualRow, column);
+            case Types.BOOLEAN -> doesBooleanMatch(actualRow, column);
+            case Types.DATE -> doesDateMatch(actualRow, column);
+            case Types.TIMESTAMP -> doesTimestampMatch(actualRow, column);
+            default -> throw new AssertionError("Unknown data type: " + resultSetTypeExpected + " in column " + column
+                    + ". ResultSetMatcher doesn't support comparing this data type yet.");
+        };
     }
 
     private boolean doesTimestampMatch(final ResultSet actualRow, final int column) throws SQLException {

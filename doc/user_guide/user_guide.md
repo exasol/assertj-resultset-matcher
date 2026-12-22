@@ -76,7 +76,8 @@ A minimal test would then look as in the example below.
 ```java
 import java.sql.ResultSet;
 
-import static com.exasol.assertj.resultset.ResultSetAssertions.assertThat;
+import static com.exasol.assertj.resultset.ResultSetMatcher.equalToResultSet;
+import static org.assertj.core.api.Assertions.assertThat;
 
 // ...
 
@@ -84,10 +85,10 @@ class CustomerTablePopulationTest {
     @Test
     void testTableContents() {
         // ...
-        final ResulSet table1 = statement1.execute("SELECT * FROM CUSTOMERS");
-        final ResultSet table2 = statement2.execute("SELECT * FROM CUSTOMERS2");
+        final ResultSet table1 = statement1.executeQuery("SELECT * FROM CUSTOMERS");
+        final ResultSet table2 = statement2.executeQuery("SELECT * FROM CUSTOMERS2");
 
-        assertThat(table1).matches(table2);
+        assertThat(table1).is(equalToResultSet(table2));
     }
 }
 ```
@@ -108,7 +109,7 @@ A minimal test would then look as in the example below. We removed all parts tha
 
 ```java
 import static com.exasol.assertj.resultset.ResultSetStructureMatcher.table;
-import static com.exasol.assertj.resultset.ResultSetAssertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
 
 // ...
 
@@ -116,9 +117,9 @@ class CustomerTablePopulationTest {
     @Test
     void testTableContents() {
         // ...
-        final ResulSet result = statement.execute("SELECT * FROM CUSTOMERS");
+        final ResultSet result = statement.executeQuery("SELECT * FROM CUSTOMERS");
 
-        assertThat(result).matches(table()
+        assertThat(result).is(table()
                 .row(1, "JOHN", "DOE")
                 .row(2, "JANE", "SMITH"));
     }
@@ -128,7 +129,7 @@ class CustomerTablePopulationTest {
 As you can see, the test validates that the result set contains two rows and those rows contents. It does however not care about the column type of the result set. If you want to make the test more strict in that respect, you can add type names to the factory method `table(...)`.
 
 ```java
-assertThat(result).matches(table("INTEGER","VARCHAR","VARCHAR")
+assertThat(result).is(table("INTEGER","VARCHAR","VARCHAR")
         .row(1,"JOHN","DOE")
         .row(2,"JANE","SMITH"));
 ```
@@ -140,10 +141,11 @@ Often queries in an application produce unordered results. In those cases softwa
 The assertion supports matching result set rows in any order:
 
 ```java
-assertThat(result).matchesInAnyOrder(table()
+assertThat(result).is(table()
         .row("Toe")
         .row("Tac")
-        .row("Tic"));
+        .row("Tic")
+        .inAnyOrder());
 ```
 
 This defines that **each expected row must be matched exactly once**, but the order does not factor into the validation result.
@@ -164,7 +166,7 @@ and `UPCAST_ONLY`
 Imagine a case where the result set contains a `DECIMAL(2,0)` column. The corresponding Java type is `BigDecimal`. So if you want to do a strict match, you need to say:
 
 ```java
-assertThat(result).matches(table("DECIMAL")
+assertThat(result).is(table("DECIMAL")
         .row(BigDecimal.valueOf(1234))
         .row(BigDecimal.valueOf(987654321))); // strict matching is the default
 ```
@@ -176,12 +178,12 @@ This is where fuzzy matching comes into play.
 What you probably want to test is if the integer value 1234 matches the value of the first cell in row one and so on. To do this, you can instead formulate the following assertion:
 
 ```java
-org.assertj.core.api.Assertions.assertThat(result).is(
+assertThat(result).is(
         table("DECIMAL")
         .row(1234)
         .row(987654321)
         // ...
-        .matches(TypeMatchMode.NO_JAVA_TYPE_CHECK));
+        .withTypeMatchMode(TypeMatchMode.NO_JAVA_TYPE_CHECK));
 ```
 
 This also matches numbers and strings if they have the same value. For example it considers 1 and "1" as equal.
@@ -207,7 +209,7 @@ In the example below we have a table containing the following columns:
 1. numeric salt of arbitrary size, but never negative
 
 ```java
-assertThat(result).matches(
+assertThat(result).is(
         table()
         .row("fred", new Condition<>(value -> value.toString().matches("[0-9A-F]+"), "hexadecimal value"),
                 new Condition<Integer>(value -> value >= 0, "non-negative value")));
@@ -223,7 +225,7 @@ We can do that by:
 
 ```java
 final BigDecimal tolerance=BigDecimal.valueOf(0.001);
-        assertThat(result).matches(
+        assertThat(result).is(
         table()
         .withDefaultNumberTolerance(tolerance)
         .row(1.234)
@@ -240,7 +242,7 @@ If you want to set the tolerance for the individual values,you can do so by usin
 ```java
 
 final BigDecimal tolerance=BigDecimal.valueOf(0.001);
-        assertThat(result).matches(table()
+        assertThat(result).is(table()
         .row(CellMatcherFactory.cellMatcher(1.234,TypeMatchMode.STRICT,tolerance))
         .row(3.1415)
         ));
@@ -257,7 +259,7 @@ When you use this matcher it retrieves the column values from the result set, so
 
 ```java
 
-assertThat(result).matches(table()
+assertThat(result).is(table()
         .row(new Timestamp(123456))
         .withUtcCalendar()
         ));
