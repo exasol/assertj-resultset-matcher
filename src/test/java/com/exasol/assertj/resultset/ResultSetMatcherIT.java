@@ -79,7 +79,7 @@ class ResultSetMatcherIT extends AbstractResultSetMatcherTest {
     }
 
     private void assertDescribeMismatch(final ResultSetMatcher matcher,
-                                        final String expectedDescription) {
+            final String expectedDescription) {
         assertThat(matcher.actualDescription()).isEqualTo(expectedDescription);
     }
 

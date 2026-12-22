@@ -171,8 +171,7 @@ public final class ResultSetMatcher extends Condition<ResultSet> {
             case Types.BIGINT, Types.SMALLINT, Types.INTEGER -> doesIntegerMatch(actualRow, column);
             case Types.DOUBLE -> doesDoubleMatch(actualRow, column);
             case Types.DECIMAL -> doesDecimalMatch(actualRow, column);
-            case Types.CHAR, Types.VARCHAR, EXASOL_INTERVAL_YEAR_TO_MONTHS, EXASOL_INTERVAL_DAY_TO_SECONDS ->
-                    doesStringMatch(actualRow, column);
+            case Types.CHAR, Types.VARCHAR, EXASOL_INTERVAL_YEAR_TO_MONTHS, EXASOL_INTERVAL_DAY_TO_SECONDS -> doesStringMatch(actualRow, column);
             case Types.BOOLEAN -> doesBooleanMatch(actualRow, column);
             case Types.DATE -> doesDateMatch(actualRow, column);
             case Types.TIMESTAMP -> doesTimestampMatch(actualRow, column);
