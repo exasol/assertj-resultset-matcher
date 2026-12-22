@@ -34,10 +34,10 @@ class RowMatcherIT extends AbstractResultSetMatcherTest {
             throws SQLException {
         execute("CREATE TABLE T(I INTEGER, V VARCHAR(20))");
         execute("INSERT INTO T VALUES (1, 'a'), (2, 'b')");
-        final ResultSetStructureMatcher.Builder anyOrderMatcher = ResultSetStructureMatcher //
-                .table()//
-                .row(1, "a", 1) //
-                .row(new Condition<Integer>(value -> value > 0, "greater than 0"), "b", 3) //
+        final ResultSetStructureMatcher.Builder anyOrderMatcher = ResultSetStructureMatcher
+                .table()
+                .row(1, "a", 1)
+                .row(new Condition<Integer>(value -> value > 0, "greater than 0"), "b", 3)
                 .inAnyOrder();
         try (final ResultSet result = query("SELECT * FROM T")) {
             final AssertionError error = assertThrows(AssertionError.class,
@@ -58,7 +58,7 @@ class RowMatcherIT extends AbstractResultSetMatcherTest {
         final ResultSetStructureMatcher.Builder orderedMatcher = ResultSetStructureMatcher //
                 .table()//
                 .row(1, "A", 1) //
-                .row(new Condition<Integer>(value -> value > 0, "greater than 0"), "B", 3) //
+                .row(new Condition<Integer>(value -> value > 0, "greater than 0"), "B", 3)
         ;
         try (final ResultSet result = query("SELECT * FROM T")) {
             final AssertionError error = assertThrows(AssertionError.class, () -> orderedMatcher.matches(result));

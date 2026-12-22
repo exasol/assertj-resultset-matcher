@@ -42,9 +42,9 @@ class ResultSetStructureMatcherExasolIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE TEST.T(COL1 TIMESTAMP)");
         execute("INSERT INTO TEST.T VALUES (TIMESTAMP '2007-03-31 12:59:30.123')");
         final Timestamp expected = new Timestamp(1175345970123L);
-        assertThat(query("SELECT * FROM TEST.T")).is(table() //
-                .row(expected) //
-                .withUtcCalendar()//
+        assertThat(query("SELECT * FROM TEST.T")).is(table()
+                .row(expected)
+                .withUtcCalendar()
         );
     }
 
@@ -67,9 +67,9 @@ class ResultSetStructureMatcherExasolIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE TEST.T(COL1 DATE)");
         execute("INSERT INTO TEST.T VALUES (DATE '2007-03-31')");
         final Date expected = new Date(1175345970123L);
-        assertThat(query("SELECT * FROM TEST.T")).is(table() //
-                .row(expected) //
-                .withUtcCalendar()//
+        assertThat(query("SELECT * FROM TEST.T")).is(table()
+                .row(expected)
+                .withUtcCalendar()
         );
     }
 

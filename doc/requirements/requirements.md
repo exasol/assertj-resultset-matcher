@@ -40,7 +40,7 @@ Needs: req
 ### Compare Result-Set Structure and Values
 `req~compare-result-set-content~2`
 
-the result-set condition compares column count, JDBC column types, row count, and cell values of two result sets in row order, and reports the first mismatch.
+The result-set condition compares column count, JDBC column types, row count, and cell values of two result sets in row order, and reports the first mismatch.
 
 Covers:
 - `feat~compare-result-sets~2`

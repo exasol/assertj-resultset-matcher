@@ -175,10 +175,10 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
     void testMatchWithToleranceValue() {
         execute("CREATE TABLE SIMPLE_FLOATS_WITH_TOLERANCE(COL1 FLOAT)");
         execute("INSERT INTO SIMPLE_FLOATS_WITH_TOLERANCE VALUES (26.81), (26.83)");
-        assertThat(query("SELECT * FROM SIMPLE_FLOATS_WITH_TOLERANCE")).is(table() //
-                .withDefaultNumberTolerance(BigDecimal.valueOf(0.015)) //
-                .row(26.82) //
-                .row(26.82) //
+        assertThat(query("SELECT * FROM SIMPLE_FLOATS_WITH_TOLERANCE")).is(table()
+                .withDefaultNumberTolerance(BigDecimal.valueOf(0.015))
+                .row(26.82)
+                .row(26.82)
         );
     }
 
@@ -188,9 +188,9 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE SIMPLE_FLOATS_CELL_MATCHER(COL1 FLOAT)");
         execute("INSERT INTO SIMPLE_FLOATS_CELL_MATCHER VALUES (1.34), (2.567998)");
         final BigDecimal eps = BigDecimal.valueOf(0.015);
-        assertThat(query("SELECT * FROM SIMPLE_FLOATS_CELL_MATCHER")).is(table() //
-                .row(CellMatcherFactory.cellMatcher(1.35, TypeMatchMode.STRICT, eps)) //
-                .row(CellMatcherFactory.cellMatcher(2.567997, TypeMatchMode.STRICT, eps)) //
+        assertThat(query("SELECT * FROM SIMPLE_FLOATS_CELL_MATCHER")).is(table()
+                .row(CellMatcherFactory.cellMatcher(1.35, TypeMatchMode.STRICT, eps))
+                .row(CellMatcherFactory.cellMatcher(2.567997, TypeMatchMode.STRICT, eps))
         );
     }
 
@@ -199,9 +199,9 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
     void testMatchInAnyOrder() {
         execute("CREATE TABLE IN_ANY_ORDER_MATCHER(COL1 VARCHAR(10), COL2 INTEGER)");
         execute("INSERT INTO IN_ANY_ORDER_MATCHER VALUES ('first', 1), ('second', 2), ('third', 3)");
-        assertThat(query("SELECT * FROM IN_ANY_ORDER_MATCHER")).is(table() //
-                .row("second", 2) //
-                .row("third", 3) //
+        assertThat(query("SELECT * FROM IN_ANY_ORDER_MATCHER")).is(table()
+                .row("second", 2)
+                .row("third", 3)
                 .row("first", 1).inAnyOrder());
     }
 
@@ -223,8 +223,8 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE IN_ANY_ORDER_MATCHER_TOO_MANY_ROWS(COL1 VARCHAR(10), COL2 INTEGER)");
         execute("INSERT INTO IN_ANY_ORDER_MATCHER_TOO_MANY_ROWS VALUES ('first', 1), ('second', 2), ('third', 3)");
         assertQueryResultNotMatched("SELECT * FROM IN_ANY_ORDER_MATCHER_TOO_MANY_ROWS", //
-                table().row("second", 2).row("third", 3).inAnyOrder(), //
-                "ResultSet with <2> rows and <2> columns", //
+                table().row("second", 2).row("third", 3).inAnyOrder(),
+                "ResultSet with <2> rows and <2> columns",
                 "ResultSet with <3> rows and <2> columns"
                         + " where row <1> was the first that did not match any expected row");
     }
@@ -247,7 +247,7 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
         execute("INSERT INTO IN_ANY_ORDER_MATCHER_UNMATCHED_ROW VALUES ('Moe', 1), ('Larry', 2), ('Curly', 3)");
         assertQueryResultNotMatched("SELECT * FROM IN_ANY_ORDER_MATCHER_UNMATCHED_ROW", //
                 table().row("Larry", 2).row("Curly", 777).row("Moe", 1).inAnyOrder(),
-                "ResultSet with <3> rows and <2> columns", //
+                "ResultSet with <3> rows and <2> columns",
                 "ResultSet with <3> rows and <2> columns"
                         + " where row <3> was the first that did not match any expected row");
     }
@@ -285,8 +285,8 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
         execute("CREATE TABLE IN_ANY_ORDER_MATCHER_WITH_TYPE_CHECK_MODE(COL1 VARCHAR(10), COL2 INTEGER)");
         execute("INSERT INTO IN_ANY_ORDER_MATCHER_WITH_TYPE_CHECK_MODE VALUES ('first', 1), ('second', 2), ('third', 3)");
         assertThat(query("SELECT * FROM IN_ANY_ORDER_MATCHER_WITH_TYPE_CHECK_MODE order by col2")).is(table() //
-                .row("second", (long) 2) //
-                .row("third", (byte) 3) //
+                .row("second", (long) 2)
+                .row("third", (byte) 3)
                 .row("first", 1).inAnyOrder().withTypeMatchMode(TypeMatchMode.NO_JAVA_TYPE_CHECK));
     }
 }

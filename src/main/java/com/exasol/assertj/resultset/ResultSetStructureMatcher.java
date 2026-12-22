@@ -464,7 +464,7 @@ public class ResultSetStructureMatcher extends Condition<ResultSet> {
         public boolean matches(final ResultSet actual) {
             this.lastMatcher = new ResultSetStructureMatcher(this);
             if (actual == null) {
-                describedAs(new org.assertj.core.description.TextDescription("%s but was null", this.lastMatcher.expectedDescription()));
+                describedAs(new TextDescription("%s but was null", this.lastMatcher.expectedDescription()));
                 return false;
             }
             final boolean matched = this.lastMatcher.matches(actual);
