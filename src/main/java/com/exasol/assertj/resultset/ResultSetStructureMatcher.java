@@ -6,6 +6,7 @@ import java.util.*;
 import java.util.logging.Logger;
 
 import org.assertj.core.api.Condition;
+import org.assertj.core.description.TextDescription;
 
 /**
  * AssertJ condition that compares JDBC result sets against Java object structures.
@@ -468,8 +469,8 @@ public class ResultSetStructureMatcher extends Condition<ResultSet> {
                 return false;
             }
             final boolean matched = this.lastMatcher.matches(actual);
-            describedAs(matched ? new org.assertj.core.description.TextDescription("%s", this.lastMatcher.expectedDescription())
-                    : new org.assertj.core.description.TextDescription("%s but was %s",
+            describedAs(matched ? new TextDescription("%s", this.lastMatcher.expectedDescription())
+                    : new TextDescription("%s but was %s",
                             this.lastMatcher.expectedDescription(), this.lastMatcher.actualDescription()));
             return matched;
         }
