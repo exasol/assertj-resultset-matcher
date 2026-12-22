@@ -58,8 +58,7 @@ class RowMatcherIT extends AbstractResultSetMatcherTest {
         final ResultSetStructureMatcher.Builder orderedMatcher = ResultSetStructureMatcher //
                 .table()//
                 .row(1, "A", 1) //
-                .row(new Condition<Integer>(value -> value > 0, "greater than 0"), "B", 3)
-        ;
+                .row(new Condition<Integer>(value -> value > 0, "greater than 0"), "B", 3);
         try (final ResultSet result = query("SELECT * FROM T")) {
             final AssertionError error = assertThrows(AssertionError.class, () -> orderedMatcher.matches(result));
             assertThat(error.getMessage()).startsWith("Row expectation definition 1 tries to validate the value of row 1, "

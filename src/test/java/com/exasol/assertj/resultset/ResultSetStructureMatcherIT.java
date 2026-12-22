@@ -178,8 +178,7 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
         assertThat(query("SELECT * FROM SIMPLE_FLOATS_WITH_TOLERANCE")).is(table()
                 .withDefaultNumberTolerance(BigDecimal.valueOf(0.015))
                 .row(26.82)
-                .row(26.82)
-        );
+                .row(26.82));
     }
 
     // [itest->dsn~match-cells-with-numeric-tolerance~1]
@@ -190,8 +189,7 @@ class ResultSetStructureMatcherIT extends AbstractResultSetMatcherTest {
         final BigDecimal eps = BigDecimal.valueOf(0.015);
         assertThat(query("SELECT * FROM SIMPLE_FLOATS_CELL_MATCHER")).is(table()
                 .row(CellMatcherFactory.cellMatcher(1.35, TypeMatchMode.STRICT, eps))
-                .row(CellMatcherFactory.cellMatcher(2.567997, TypeMatchMode.STRICT, eps))
-        );
+                .row(CellMatcherFactory.cellMatcher(2.567997, TypeMatchMode.STRICT, eps)));
     }
 
     // [itest->dsn~match-unordered-rows-exactly-once~1]

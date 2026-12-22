@@ -44,8 +44,7 @@ class ResultSetStructureMatcherExasolIT extends AbstractResultSetMatcherTest {
         final Timestamp expected = new Timestamp(1175345970123L);
         assertThat(query("SELECT * FROM TEST.T")).is(table()
                 .row(expected)
-                .withUtcCalendar()
-        );
+                .withUtcCalendar());
     }
 
     // Testing without calendar is dangerous, because while you might assume you are testing a bare timestamp, Java
@@ -69,8 +68,7 @@ class ResultSetStructureMatcherExasolIT extends AbstractResultSetMatcherTest {
         final Date expected = new Date(1175345970123L);
         assertThat(query("SELECT * FROM TEST.T")).is(table()
                 .row(expected)
-                .withUtcCalendar()
-        );
+                .withUtcCalendar());
     }
 
     // Testing without calendar is dangerous, because while you might assume you are testing a bare timestamp, Java
